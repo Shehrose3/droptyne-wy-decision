@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Drop Tyne Wyoming Lead-Gen: Go / No-Go</title>
+<meta name="description" content="Decision brief: statewide Wyoming lead-gen site forwarding to Drop Tyne at 10% of closed job value.">
+<style>
+:root{
+  --ink:#14202e; --ink2:#3d4c5e; --muted:#6b7a8c; --line:#e2e8f0;
+  --bg:#f6f8fa; --card:#ffffff; --navy:#0f2a43; --navy2:#16405f;
+  --accent:#c97b1e; --accent-soft:#fdf3e7; --green:#1d7a4f; --green-soft:#e9f6ef;
+  --red:#b3382e; --red-soft:#fbeeec; --amber:#9a6a12; --amber-soft:#fdf6e0;
+  --radius:14px; --shadow:0 1px 3px rgba(15,42,67,.07),0 8px 24px rgba(15,42,67,.06);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+header{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%);color:#fff;padding:52px 0 40px}
+.eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#f0b26b;font-weight:700;margin-bottom:14px}
+h1{font-size:clamp(28px,4.6vw,44px);line-height:1.12;font-weight:800;letter-spacing:-.01em;max-width:780px}
+.sub{margin-top:14px;font-size:clamp(15px,2vw,18px);color:#c9d8e6;max-width:720px}
+.meta{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+.meta span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);padding:5px 12px;border-radius:999px;font-size:13px;color:#e6eef6}
+nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:none}
+nav .wrap::-webkit-scrollbar{display:none}
+nav a{white-space:nowrap;text-decoration:none;color:var(--ink2);font-size:13.5px;font-weight:600;padding:7px 12px;border-radius:999px}
+nav a:hover{background:var(--accent-soft);color:var(--navy)}
+section{padding:38px 0 6px}
+h2{font-size:clamp(21px,3vw,27px);font-weight:800;letter-spacing:-.01em;color:var(--navy);margin-bottom:6px}
+.lede{color:var(--ink2);max-width:760px;margin-bottom:20px;font-size:15.5px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px;margin-bottom:18px}
+.verdict{border-left:6px solid var(--accent);background:linear-gradient(180deg,#fff,#fffaf3)}
+.verdict .big{font-size:clamp(19px,2.6vw,24px);font-weight:800;color:var(--navy);line-height:1.3}
+.verdict p{margin-top:10px;color:var(--ink2)}
+.grid{display:grid;gap:16px}
+.g3{grid-template-columns:repeat(3,1fr)} .g2{grid-template-columns:repeat(2,1fr)} .g4{grid-template-columns:repeat(4,1fr)}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px}
+.stat .n{font-size:clamp(22px,3vw,30px);font-weight:800;color:var(--navy);line-height:1.1}
+.stat .l{font-size:13px;color:var(--muted);margin-top:5px}
+.stat .s{font-size:12px;color:var(--muted);margin-top:7px;border-top:1px dashed var(--line);padding-top:7px}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:999px;vertical-align:middle}
+.tag.ok{background:var(--green-soft);color:var(--green)} .tag.no{background:var(--red-soft);color:var(--red)}
+.tag.warn{background:var(--amber-soft);color:var(--amber)} .tag.info{background:#e8f0f8;color:var(--navy2)}
+ul.clean{list-style:none} ul.clean li{padding:9px 0 9px 26px;position:relative;border-bottom:1px solid #eef2f6;color:var(--ink2);font-size:15px}
+ul.clean li:last-child{border-bottom:none}
+ul.clean li::before{content:"";position:absolute;left:2px;top:16px;width:8px;height:8px;border-radius:50%;background:var(--accent)}
+ul.clean li b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th{text-align:left;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);padding:10px 12px;border-bottom:2px solid var(--line)}
+td{padding:11px 12px;border-bottom:1px solid #eef2f6;color:var(--ink2);vertical-align:top}
+td b{color:var(--ink)} tr:last-child td{border-bottom:none}
+.bar-row{display:grid;grid-template-columns:150px 1fr 92px;align-items:center;gap:12px;padding:7px 0;font-size:14px}
+.bar-row .bl{color:var(--ink2);font-weight:600}
+.bar-track{background:#edf1f5;border-radius:999px;height:16px;overflow:hidden}
+.bar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--navy2),#2e6ea3);width:0;transition:width 1s ease}
+.bar-fill.hot{background:linear-gradient(90deg,#b3382e,#d96a4f)}
+.bar-fill.warm{background:linear-gradient(90deg,#c97b1e,#e5a44e)}
+.bar-row .bv{text-align:right;font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+.funnel{display:grid;gap:10px}
+.fstep{display:grid;grid-template-columns:210px 1fr 150px;align-items:center;gap:14px}
+.fstep .fl{font-weight:700;color:var(--navy);font-size:14.5px}
+.fstep .fl small{display:block;font-weight:500;color:var(--muted);font-size:12.5px}
+.fstep .fv{text-align:right;font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums;font-size:15px}
+.fstep .fv small{display:block;font-weight:500;color:var(--muted);font-size:12px}
+.calc{display:grid;grid-template-columns:1.15fr .85fr;gap:26px}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.presets button{border:1.5px solid var(--line);background:#fff;color:var(--navy);font-weight:700;font-size:13.5px;padding:9px 16px;border-radius:999px;cursor:pointer;transition:all .15s}
+.presets button:hover{border-color:var(--accent)}
+.presets button.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.slider{margin-bottom:20px}
+.slider .row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:7px}
+.slider label{font-weight:700;color:var(--navy);font-size:14.5px}
+.slider .val{font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums;font-size:16px}
+.slider input[type=range]{width:100%;accent-color:var(--accent);height:28px;cursor:pointer}
+.slider .hint{font-size:12.5px;color:var(--muted)}
+.outputs{background:var(--navy);border-radius:var(--radius);color:#fff;padding:24px;display:flex;flex-direction:column;gap:16px}
+.outputs .o{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid rgba(255,255,255,.14);padding-bottom:13px}
+.outputs .o:last-child{border-bottom:none;padding-bottom:0}
+.outputs .ol{color:#b9cbdd;font-size:13.5px;font-weight:600}
+.outputs .ov{font-size:24px;font-weight:800;font-variant-numeric:tabular-nums}
+.outputs .ov small{font-size:13px;color:#b9cbdd;font-weight:600}
+.note{font-size:13px;color:var(--muted);margin-top:12px}
+.callout{border-radius:var(--radius);padding:18px 20px;margin-bottom:18px;font-size:15px}
+.callout.red{background:var(--red-soft);border:1px solid #f3d2cd;color:#6e231c}
+.callout.amber{background:var(--amber-soft);border:1px solid #f0e2b8;color:#5f4a0e}
+.callout.green{background:var(--green-soft);border:1px solid #c8e8d6;color:#14532f}
+.callout b{color:inherit}
+.opt{display:grid;grid-template-columns:52px 1fr;gap:16px;padding:20px 0;border-bottom:1px solid #eef2f6}
+.opt:last-child{border-bottom:none}
+.opt .rank{width:44px;height:44px;border-radius:50%;background:var(--navy);color:#fff;font-weight:800;font-size:18px;display:flex;align-items:center;justify-content:center}
+.opt .rank.dim{background:#c3cedb;color:var(--navy)}
+.opt h3{font-size:17px;color:var(--navy);margin-bottom:5px}
+.opt p{color:var(--ink2);font-size:14.5px}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.tstep{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.tstep .when{font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--accent);margin-bottom:7px}
+.tstep h3{font-size:15.5px;color:var(--navy);margin-bottom:6px}
+.tstep p{font-size:13.5px;color:var(--ink2)}
+.decision{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;border-radius:18px;padding:32px;margin:30px 0 10px}
+.decision h2{color:#fff}
+.decision p{color:#c9d8e6;max-width:760px}
+.decision .opts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+.decision .do{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:18px}
+.decision .do h3{font-size:15.5px;margin-bottom:6px}
+.decision .do p{font-size:13.5px}
+footer{padding:34px 0 54px;color:var(--muted);font-size:13px}
+footer .card{padding:20px 24px}
+@media(max-width:820px){
+  .g3,.g4{grid-template-columns:repeat(2,1fr)}
+  .calc{grid-template-columns:1fr}
+  .timeline{grid-template-columns:repeat(2,1fr)}
+  .decision .opts{grid-template-columns:1fr}
+  .fstep{grid-template-columns:130px 1fr 104px;gap:9px}
+  .bar-row{grid-template-columns:104px 1fr 76px;gap:9px}
+  header{padding:40px 0 32px}
+  .card{padding:19px}
+}
+@media(max-width:480px){
+  .g2,.g3,.g4{grid-template-columns:1fr}
+  .timeline{grid-template-columns:1fr}
+  .wrap{padding:0 16px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="eyebrow">Decision Brief &middot; Lead Generation</div>
+    <h1>Drop Tyne Wyoming: statewide lead-gen site, go or no-go?</h1>
+    <p class="sub">Same playbook as our demolition sites. New statewide Wyoming site, no GBP, phone forwards to Drop Tyne, we take 10% of closed job value. Three independent audits, no keyword-tool numbers. Here is what the evidence actually supports.</p>
+    <div class="meta">
+      <span>Partner: Drop Tyne Services LLC, Riverton WY</span>
+      <span>Deal: 10% of closed job value, confirmed</span>
+      <span>Prepared 17 Dec 2026</span>
+    </div>
+  </div>
+</header>
+<nav>
+  <div class="wrap">
+    <a href="#verdict">Verdict</a>
+    <a href="#confirmed">What is confirmed</a>
+    <a href="#market">Market reality</a>
+    <a href="#funnel">Lead funnel</a>
+    <a href="#calculator">Revenue calculator</a>
+    <a href="#options">Options ranked</a>
+    <a href="#test">If we test</a>
+    <a href="#decision">Decision needed</a>
+  </div>
+</nav>
+<main class="wrap">
+
+<section id="verdict">
+  <h2>Verdict</h2>
+  <p class="lede">Short version first. Detail and the interactive model follow.</p>
+  <div class="card verdict">
+    <div class="big">No statewide priority build. A capped-cost test is defensible, with expectations set low.</div>
+    <p>Rankings are winnable. Wyoming SERPs are weak and our template would likely take small-city long tails within 6 to 12 months. Leads are the problem. The whole state has 588,753 people, the demand pool is small, and the two cities with real volume, Cheyenne and Casper, sit 150 to 280 road miles from Drop Tyne's Riverton base. Realistic mature output is <b>1 to 4 qualified leads a month</b> in the base case, <b>3 to 8</b> in the optimistic case. One lead a day is not credible. One lead every two days is a peak-season stretch ceiling, not a plan.</p>
+    <p>At our low build and maintenance cost this does not bleed cash. It fails on return per build slot: the same effort in a state 10 to 40 times Wyoming's size returns multiples more. That is the real trade-off in front of us.</p>
+  </div>
+  <div class="grid g4">
+    <div class="stat"><div class="n">588,753</div><div class="l">Wyoming population, least populous state in the US</div><div class="s">Census Bureau, July 2025 estimate</div></div>
+    <div class="stat"><div class="n">1 to 4</div><div class="l">Qualified leads per month at maturity, base case</div><div class="s">Optimistic case 3 to 8. Assumptions labelled below</div></div>
+    <div class="stat"><div class="n">$500 to $1,000</div><div class="l">Our 10% per closed job, blended residential mix</div><div class="s">Job value $5,000 to $10,000, published 2025 ranges</div></div>
+    <div class="stat"><div class="n">$375 to $750</div><div class="l">Expected mature revenue per month, lumpy</div><div class="s">After a 6 to 12 month ramp. Winter dips below this</div></div>
+  </div>
+</section>
+
+<section id="confirmed">
+  <h2>What is confirmed, what is not</h2>
+  <p class="lede">The partner terms changed the picture in our favour. Two numbers still decide everything, and we do not have them yet.</p>
+  <div class="grid g2">
+    <div class="card">
+      <h3 style="color:var(--navy);margin-bottom:8px">Confirmed <span class="tag ok">Partner terms</span></h3>
+      <ul class="clean">
+        <li><b>10% of closed job value.</b> Not profit. The single biggest deal risk is removed.</li>
+        <li><b>Demolition leads included.</b> Drop Tyne does demolition all year, even though it is not on their website. Highest-ticket service is in scope.</li>
+        <li><b>Big jobs travel statewide.</b> Small jobs stay local. Their own site says select projects beyond standard radius for the right scope.</li>
+        <li><b>Wide service surface.</b> 4 categories, 17 sub-services live on droptyneservices.com: excavation, driveway, septic, land clearing, plus demolition.</li>
+        <li><b>Real local business.</b> Family-run since 2023, Riverton based, 5.0 stars, 34 Google reviews, serves Lander, Dubois, Jackson, Riverton, Rawlins, Thermopolis, Kinnear.</li>
+        <li><b>No GBP needed.</b> Our model never used one. Lead-gen GBPs are ineligible under Google policy anyway, so nothing is lost.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--navy);margin-bottom:8px">Still unknown <span class="tag warn">Decides the answer</span></h3>
+      <ul class="clean">
+        <li><b>Close rate.</b> Nobody knows it yet. At 15% the model is thin. At 35% with big-job mix it pays well.</li>
+        <li><b>Average closed job value.</b> If bundled site prep (clearing, pad, septic, driveway) averages $15,000 or more, the narrow version flips to a clear yes. This is the single most valuable number we can get.</li>
+        <li><b>Exact travel threshold.</b> What job size makes a Cheyenne or Casper run worth it? That line decides how much statewide demand is actually serviceable.</li>
+        <li><b>Close reporting.</b> Pure 10% with self-reported closes puts all demand risk and reporting risk on us. Call tracking shared both sides is non-negotiable.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="market">
+  <h2>Market reality</h2>
+  <p class="lede">Wyoming is not a small version of Georgia. It is a different scale of market, and its growth money does not flow through residential search.</p>
+  <div class="card">
+    <h3 style="color:var(--navy);margin-bottom:4px">Population: our working states vs Wyoming</h3>
+    <p class="note" style="margin:0 0 14px">Same playbook, same weak SERPs. The demand pool is the difference. Census Bureau, July 2025 estimates.</p>
+    <div class="bar-row"><span class="bl">Florida</span><div class="bar-track"><div class="bar-fill" data-w="100"></div></div><span class="bv">39.9x WY</span></div>
+    <div class="bar-row"><span class="bl">Georgia</span><div class="bar-track"><div class="bar-fill" data-w="48"></div></div><span class="bv">19.2x WY</span></div>
+    <div class="bar-row"><span class="bl">North Carolina</span><div class="bar-track"><div class="bar-fill" data-w="48"></div></div><span class="bv">19x WY</span></div>
+    <div class="bar-row"><span class="bl">Tennessee</span><div class="bar-track"><div class="bar-fill" data-w="31"></div></div><span class="bv">12.4x WY</span></div>
+    <div class="bar-row"><span class="bl">South Carolina</span><div class="bar-track"><div class="bar-fill" data-w="24"></div></div><span class="bv">9.5x WY</span></div>
+    <div class="bar-row"><span class="bl">Wyoming</span><div class="bar-track"><div class="bar-fill hot" data-w="3"></div></div><span class="bv">588,753</span></div>
+    <p class="note">Anchor check: if our Georgia demolition site produces one lead a day, the same capture rate in Wyoming, even with a 3 to 5 times wider multi-service surface, lands at roughly 5 to 8 leads a month. That matches the funnel below.</p>
+  </div>
+  <div class="grid g3">
+    <div class="stat"><div class="n">66,507</div><div class="l">Cheyenne, largest city in the state</div><div class="s">Casper 58,771. Gillette 34,024. No city over 100,000</div></div>
+    <div class="stat"><div class="n">150 to 280 mi</div><div class="l">Riverton base to Cheyenne and Casper demand</div><div class="s">Only big jobs justify the run. Small-job leads there are worth zero</div></div>
+    <div class="stat"><div class="n">Flat to shrinking</div><div class="l">Residential demand trend</div><div class="s">2,238 housing units permitted statewide in 2025, down 14.6% Jan to Sep 2026. Growth is Cheyenne data centers and federal work, won through prime procurement, not search</div></div>
+  </div>
+  <div class="callout amber"><b>Seasonality:</b> Wyoming ground freezes. Excavation, septic and land clearing slow hard from November to March. Even if Drop Tyne works demolition all year, lead flow will peak in summer and dip in winter. Any monthly average hides a weak winter.</div>
+</section>
+
+<section id="funnel">
+  <h2>The lead funnel, honestly</h2>
+  <p class="lede">More pages catch more of a small pool. They do not enlarge the pool. Every step below is labelled: measured, or assumption.</p>
+  <div class="card">
+    <div class="funnel">
+      <div class="fstep"><div class="fl">Statewide searches<small>All services incl. demolition and long tails</small></div><div class="bar-track"><div class="bar-fill" data-w="100"></div></div><div class="fv">3,000 to 4,500<small>per month, generous assumption</small></div></div>
+      <div class="fstep"><div class="fl">Visits to our site<small>After Maps pack click capture and ranking coverage</small></div><div class="bar-track"><div class="bar-fill warm" data-w="14"></div></div><div class="fv">60 to 200<small>per month at month 12</small></div></div>
+      <div class="fstep"><div class="fl">Calls<small>5 to 10% visitor-to-call, assumption</small></div><div class="bar-track"><div class="bar-fill warm" data-w="7"></div></div><div class="fv">2 to 7<small>per month average</small></div></div>
+      <div class="fstep"><div class="fl">Qualified, serviceable<small>In radius, or big enough to travel</small></div><div class="bar-track"><div class="bar-fill hot" data-w="4"></div></div><div class="fv">1 to 4<small>base case. Optimistic 3 to 8</small></div></div>
+      <div class="fstep"><div class="fl">Closed jobs<small>Close rate unknown, 20 to 30% assumed</small></div><div class="bar-track"><div class="bar-fill hot" data-w="2"></div></div><div class="fv">2 to 8<small>total in year one</small></div></div>
+    </div>
+    <p class="note">Why one lead a day fails: 30 leads a month needs 300 to 600 visits, which means capturing 10 to 20% of every relevant search in the entire state. One lead every two days needs 5 to 10% of all searches. No new site does that in year one, in any state.</p>
+  </div>
+  <div class="card">
+    <h3 style="color:var(--navy);margin-bottom:8px">What the original no-go document got wrong</h3>
+    <p style="color:var(--ink2);font-size:15px;margin-bottom:6px">We audited it without keyword tools. Its conclusion direction holds, its numbers do not. Three corrections matter for this decision:</p>
+    <ul class="clean">
+      <li><b>Cheyenne demand was overstated.</b> It claimed Cheyenne holds a quarter of state demand, based on one term at 260 searches vs Casper at 10. Near-equal city populations cannot produce a 23x per-capita gap. That number is a data artifact.</li>
+      <li><b>Cost assumption does not fit us.</b> It assumed $3,000 a month of effort. Our real model is build once, partner answers calls, near-zero maintenance. At roughly $500 a month of true effort, break-even is about one close every 6 to 8 weeks.</li>
+      <li><b>Competitor moat is proximity, not reviews.</b> Visible competitor review counts in Cheyenne and Casper are 1 to 6. The Maps pack is held by location signals we cannot legitimately replicate, which is fine, because our model wins organic long tails instead.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="calculator">
+  <h2>Revenue calculator</h2>
+  <p class="lede">Move the sliders. Presets show the base case, the optimistic case, and what one lead a day would actually require. Close rate and job value are assumptions until Drop Tyne gives real numbers.</p>
+  <div class="card">
+    <div class="presets">
+      <button data-preset="base" class="active">Base case</button>
+      <button data-preset="opt">Optimistic</button>
+      <button data-preset="big">Big-job mix</button>
+      <button data-preset="fantasy">One lead a day check</button>
+    </div>
+    <div class="calc">
+      <div>
+        <div class="slider">
+          <div class="row"><label for="leads">Qualified leads per month</label><span class="val" id="leadsVal">3</span></div>
+          <input type="range" id="leads" min="1" max="30" step="1" value="3">
+          <div class="hint">Base 1 to 4, optimistic 3 to 8 at maturity. 30 means one a day.</div>
+        </div>
+        <div class="slider">
+          <div class="row"><label for="close">Close rate</label><span class="val" id="closeVal">25%</span></div>
+          <input type="range" id="close" min="5" max="50" step="1" value="25">
+          <div class="hint">Unknown today. This is the swing factor.</div>
+        </div>
+        <div class="slider">
+          <div class="row"><label for="job">Average closed job value</label><span class="val" id="jobVal">$10,000</span></div>
+          <input type="range" id="job" min="3000" max="40000" step="500" value="10000">
+          <div class="hint">Published ranges: excavation ~$3,979, septic ~$8,011, land clearing ~$3,780, house demolition $10,000 to $14,000. Bundled site prep can reach $20,000 to $40,000.</div>
+        </div>
+        <div class="slider">
+          <div class="row"><label for="share">Our share</label><span class="val" id="shareVal">10%</span></div>
+          <input type="range" id="share" min="5" max="25" step="1" value="10">
+          <div class="hint">Agreed at 10% of job value. Hybrid floor discussed below.</div>
+        </div>
+      </div>
+      <div class="outputs">
+        <div class="o"><span class="ol">Closed jobs / month</span><span class="ov" id="outCloses">0.75</span></div>
+        <div class="o"><span class="ol">Revenue to us / month</span><span class="ov" id="outMonthly">$750</span></div>
+        <div class="o"><span class="ol">Revenue to us / year</span><span class="ov" id="outYearly">$9,000</span></div>
+        <div class="o"><span class="ol">Value per qualified lead</span><span class="ov" id="outPerLead">$250</span></div>
+        <div class="o"><span class="ol">Reality check</span><span class="ov" id="outCheck" style="font-size:15px;text-align:right;max-width:190px">Within evidence range</span></div>
+      </div>
+    </div>
+    <p class="note">Market reference: excavation leads trade around $42 each on paid platforms, home-services median lead about $62.56. A pure 10% deal with no floor means we carry all demand risk and all reporting risk. If we proceed, the structure should be hybrid: shared call tracking, plus a $50 to $75 per-lead floor credited against share, or a 15 to 20% share.</p>
+  </div>
+</section>
+
+<section id="options">
+  <h2>Options, ranked</h2>
+  <p class="lede">Same build slot, four ways to spend it. Ranked by expected return, not by effort.</p>
+  <div class="card">
+    <div class="opt">
+      <div class="rank">1</div>
+      <div>
+        <h3>Redeploy the build slot to a bigger state or partner <span class="tag ok">Best return</span></h3>
+        <p>South Carolina is 9.5x Wyoming, Tennessee 12.4x, Georgia 19.2x, Florida 39.9x. The same capture rate that yields roughly $525 a month in Wyoming implies roughly $5,000 a month in South Carolina, before competition discounts. If a bigger-state slot is open, it wins every time.</p>
+      </div>
+    </div>
+    <div class="opt">
+      <div class="rank">2</div>
+      <div>
+        <h3>Paid test first, in the serviceable radius <span class="tag info">Buys the missing numbers</span></h3>
+        <p>$500 to $1,500 of exact-match search ads over 60 to 90 days, targeted at Fremont County and the radius Drop Tyne will actually serve, not Cheyenne. Measures real cost per call and real close rate before we build anything. If the budget cannot even spend, that is the answer, bought cheap. Note: no Local Services Ads category exists for excavation, demolition or land clearing.</p>
+      </div>
+    </div>
+    <div class="opt">
+      <div class="rank">3</div>
+      <div>
+        <h3>Narrow home-market test site <span class="tag warn">Small but positive</span></h3>
+        <p>14 to 18 pages only: Riverton, Lander, Thermopolis, Dubois and Rawlins gap pages across demolition, septic and land clearing, plus a few Cheyenne, Casper and Gillette probe pages for big-job demand. Near-zero marginal cost on our template, protects the partner relationship, hard kill criteria below.</p>
+      </div>
+    </div>
+    <div class="opt">
+      <div class="rank dim">4</div>
+      <div>
+        <h3>Statewide site as originally planned <span class="tag no">No-go as priority</span></h3>
+        <p>Thin demand, Maps packs held by proximity, partner 150 to 280 miles from the volume, weak deal structure. Defensible only as a capped-cost side asset when the build slot would otherwise sit idle, with expectations set at 1 to 4 qualified leads a month.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="test">
+  <h2>If we test, here is the shape</h2>
+  <p class="lede">Capped cost, tracked from day one, kill criteria agreed before launch so the decision makes itself.</p>
+  <div class="timeline">
+    <div class="tstep"><div class="when">Before launch</div><h3>Paper first</h3><p>10% of job value in writing, service radius and big-job threshold defined, shared call tracking number, close reporting agreed. No tracking, no build.</p></div>
+    <div class="tstep"><div class="when">Day 1 to 90</div><h3>Build and measure</h3><p>Template reuse, city-service page map, Search Console and call tracking live. Day 90 check: impressions trending up or the surface is wrong.</p></div>
+    <div class="tstep"><div class="when">Month 6 gate</div><h3>Continue or cut</h3><p>Continue only if 300+ impressions a month AND 5+ tracked calls with at least 2 qualified in-radius. Miss either bar and we stop spending time.</p></div>
+    <div class="tstep"><div class="when">Month 9 gate</div><h3>Hard kill</h3><p>Under 1 qualified call a month at month 9 means the market has spoken. Site stays up at zero maintenance or comes down, slot redeploys.</p></div>
+  </div>
+  <div class="callout green" style="margin-top:18px"><b>What flips this to a clear yes:</b> Drop Tyne's real average closed job at $15,000 or more on bundled site prep, or a close rate at 35% or better. Either one makes even 3 qualified leads a month pay properly. Getting those two numbers costs one phone call.</div>
+</section>
+
+<section id="decision">
+  <div class="decision">
+    <h2>Decision needed</h2>
+    <p>Our recommendation: do not make Wyoming a priority build. Either redeploy the slot to a bigger state, or approve the capped test with the gates above. The one thing we should not do is build statewide on a one-lead-a-day expectation.</p>
+    <div class="opts">
+      <div class="do"><h3>A. Skip Wyoming</h3><p>Slot goes to a bigger state or partner. Drop Tyne stays warm for a future narrow play.</p></div>
+      <div class="do"><h3>B. Paid test first</h3><p>$500 to $1,500, 60 to 90 days, serviceable radius. Real cost per call and close rate before any build.</p></div>
+      <div class="do"><h3>C. Capped test build</h3><p>Narrow page map, hybrid deal, shared tracking, month 6 and 9 kill gates agreed upfront.</p></div>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer>
+  <div class="wrap">
+    <div class="card">
+      <b style="color:var(--navy)">Sources and method.</b> Population: US Census Bureau Vintage 2025 estimates, July 1 2025. Drop Tyne services, reviews, service area: droptyneservices.com, checked 17 Dec 2026. Job values: HomeAdvisor and Angi 2025 published averages, Fixr and HomeGuide demolition ranges. Lead market values: Adapt Nov 2026, AdGenius Jun 2026. Housing permits and construction employment: state and federal releases via strategy audit. No keyword-volume tool was used; demand pool, capture, conversion and close-rate figures are labelled assumptions built from the evidence above, not measured fact. Three independent audits (reality check, SEO, strategy) sit behind this brief and agree on the verdict.
+    </div>
+    <p style="margin-top:16px">Internal decision brief. Prepared for partner review, 17 Dec 2026.</p>
+  </div>
+</footer>
+<script>
+(function(){
+  var leads=document.getElementById('leads'),close=document.getElementById('close'),
+      job=document.getElementById('job'),share=document.getElementById('share');
+  var fmt=function(n){return '$'+Math.round(n).toLocaleString('en-US')};
+  function update(){
+    var L=+leads.value,C=+close.value,J=+job.value,S=+share.value;
+    document.getElementById('leadsVal').textContent=L;
+    document.getElementById('closeVal').textContent=C+'%';
+    document.getElementById('jobVal').textContent=fmt(J);
+    document.getElementById('shareVal').textContent=S+'%';
+    var closes=L*C/100, monthly=closes*J*S/100;
+    document.getElementById('outCloses').textContent=closes.toFixed(2).replace(/\.?0+$/,'');
+    document.getElementById('outMonthly').textContent=fmt(monthly);
+    document.getElementById('outYearly').textContent=fmt(monthly*12);
+    document.getElementById('outPerLead').textContent=fmt(monthly/L);
+    var chk=document.getElementById('outCheck');
+    if(L>=15){chk.textContent='Needs 5 to 20% of all WY searches. Not credible year one.';chk.style.color='#f0a49b';}
+    else if(L>=9){chk.textContent='Above optimistic range. Peak season only, if ever.';chk.style.color='#f0c987';}
+    else if(L>=3){chk.textContent='Optimistic but possible at maturity.';chk.style.color='#9fd8b8';}
+    else{chk.textContent='Within evidence range.';chk.style.color='#9fd8b8';}
+  }
+  [leads,close,job,share].forEach(function(el){el.addEventListener('input',function(){
+    document.querySelectorAll('.presets button').forEach(function(b){b.classList.remove('active')});
+    update();
+  })});
+  var presets={
+    base:{l:3,c:25,j:10000,s:10},
+    opt:{l:8,c:30,j:15000,s:10},
+    big:{l:4,c:30,j:25000,s:10},
+    fantasy:{l:30,c:25,j:10000,s:10}
+  };
+  document.querySelectorAll('.presets button').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      document.querySelectorAll('.presets button').forEach(function(b){b.classList.remove('active')});
+      btn.classList.add('active');
+      var p=presets[btn.getAttribute('data-preset')];
+      leads.value=p.l;close.value=p.c;job.value=p.j;share.value=p.s;
+      update();
+    });
+  });
+  update();
+  var bars=document.querySelectorAll('.bar-fill');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){e.target.style.width=e.target.getAttribute('data-w')+'%';io.unobserve(e.target);}
+      });
+    },{threshold:.35});
+    bars.forEach(function(b){io.observe(b)});
+  }else{
+    bars.forEach(function(b){b.style.width=b.getAttribute('data-w')+'%'});
+  }
+})();
+</script>
+</body>
+</html>
